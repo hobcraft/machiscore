@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import 'data/current_location_finder.dart';
@@ -41,6 +42,16 @@ class MachiscoreApp extends StatelessWidget {
       // スクリーンショットもデバッグビルドから撮ることになる。
       // 右上の赤い帯が写り込むため消しておく。
       debugShowCheckedModeBanner: false,
+      // 日本語のみのアプリ。宣言しないと、文字選択メニューや日付表示など
+      // Flutterが用意する文言が英語のままになる。
+      // App Storeの「言語」欄が英語と出ていたのも、日本語だと
+      // どこにも書いていなかったのが原因（iOS側は Info.plist で宣言済み）。
+      localizationsDelegates: const [
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: const [Locale('ja')],
       // 端末のダークモード設定に追従する
       theme: buildAppTheme(Brightness.light),
       darkTheme: buildAppTheme(Brightness.dark),

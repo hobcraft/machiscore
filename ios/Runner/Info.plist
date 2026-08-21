@@ -291,5 +291,9 @@
 			<string>ydx93a7ass.skadnetwork</string>
 		</dict>
 	</array>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>ja</string>
+	</array>
 </dict>
 </plist>

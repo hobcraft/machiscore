@@ -626,8 +626,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(await store.load(), '13113');
 
-    // 検索画面に戻って検索語を消すと、マイタウンが出ている
-    await tester.pageBack();
+    // 検索画面に戻って検索語を消すと、マイタウンが出ている。
+    // pageBack() は英語の "Back" というツールチップを探すため、
+    // 日本語ロケールでは見つからない。ウィジェットの型で押す。
+    await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), '');
     await tester.pumpAndSettle();
