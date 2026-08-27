@@ -2,7 +2,7 @@
 #include "Generated.xcconfig"
 
 // AdMob のアプリID。Info.plist の GADApplicationIdentifier から参照する。
-// AdMob のアプリ審査が完了するまでは Debug/Release ともテスト用のままにする。
-// 解禁時は Release だけ ca-app-pub-3660525702986796~8286561381 に変え、
-// あわせて lib/ads/ad_config.dart の useProductionAds も切り替えること。
+// デバッグビルドは意図してテスト用のまま。開発中に誤って実広告を
+// 表示・タップすると無効なトラフィック扱いになるおそれがあるため。
+// 本番は ios/Flutter/Release.xcconfig 側のみ切り替えてある。
 ADMOB_APP_ID = ca-app-pub-3940256099942544~1458002511

@@ -12,18 +12,16 @@ class AdConfig {
 
   /// 本番の広告を配信してよいか。
   ///
-  /// 次の3つがすべて済むまで false のままにすること。
-  ///   1. App Store の審査が完了し、マチスコアが公開されている
-  ///   2. AdMob のアカウントが承認済み
-  ///   3. AdMob 側でストア情報を紐づけ、アプリ審査が完了している
+  /// 次の3つが2026-08-24にすべて完了したため、リリースビルドだけ本番にする。
+  ///   1. App Store の審査完了・公開（2026-08-14）
+  ///   2. AdMob のアカウント承認
+  ///   3. AdMob 側でストア情報を紐づけ、アプリ審査が完了（2026-08-24）
   ///
-  /// 済んだら `kReleaseMode` に変えると、リリースビルドだけ本番になる。
-  /// あわせて ios/Flutter/Release.xcconfig の ADMOB_APP_ID も本番へ。
+  /// デバッグビルドは意図して true にしない。開発中に誤って実広告を
+  /// 表示・タップすると無効なトラフィック扱いになるおそれがあるため。
+  /// あわせて ios/Flutter/Release.xcconfig の ADMOB_APP_ID も本番にしてある。
   /// 片方だけ切り替えるとアプリIDと広告ユニットIDが食い違い、読み込みに失敗する。
-  static const bool useProductionAds = false;
-
-  /// リリースビルドかどうか。本番解禁後の切り替え先として置いてある。
-  static bool get isReleaseBuild => kReleaseMode;
+  static bool get useProductionAds => kReleaseMode;
 
   /// バナーの広告ユニットID。
   ///
