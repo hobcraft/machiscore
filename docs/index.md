@@ -13,6 +13,14 @@ permalink: /
 町の名前を検索すると、暮らしに関わる5つのジャンル（専門料理店・喫茶店・食料品店/スーパー・美容室・娯楽施設）について、
 その町が全国で何位なのかが 100 点満点のスコアでわかります。
 
+<div class="shots">
+  <img src="{{ site.baseurl }}/assets/65_2_スコア.png" alt="" loading="lazy">
+  <img src="{{ site.baseurl }}/assets/65_4_地図と似ている町.png" alt="" loading="lazy">
+  <img src="{{ site.baseurl }}/assets/65_5_全国ランキング.png" alt="" loading="lazy">
+</div>
+
+ほかの画面は [App Store](https://apps.apple.com/jp/app/id6801521730) で見られます。
+
 ## スコアの作り方
 
 1. 事業所数を昼間人口 1 万人あたりに直します
