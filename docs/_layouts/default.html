@@ -41,16 +41,17 @@
     <link rel="icon" href="https://hobcraft.github.io/favicon.svg" type="image/svg+xml">
     <meta name="theme-color" content="#18306b">
     <link rel="stylesheet" href="{{ "/assets/css/style.css?v=" | append: site.github.build_revision | relative_url }}">
-    <link rel="stylesheet" href="https://hobcraft.github.io/pages.css?v=20261208">
+    <link rel="stylesheet" href="https://hobcraft.github.io/pages.css?v=20261208b">
   </head>
   <body>
     <header class="hc-bar">
-      <a class="hc-logo" href="{{ hc_home }}">hobcraft</a>
       <nav>
         <a href="{{ hc_home }}">{{ t_apps }}</a>
         <a href="{{ hc_about }}">About</a>
         {%- if alt %}<a class="hc-lang" href="{{ alt.url | relative_url }}">{{ t_alt }}</a>{% endif %}
       </nav>
+      <a class="hc-logo" href="{{ hc_home }}">hobcraft</a>
+      <p class="hc-sub">{{ brand }}</p>
     </header>
     <nav class="hc-tabs">
       <a class="hc-app" href="{{ home_url | relative_url }}">{{ brand }}</a>
