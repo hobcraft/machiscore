@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+{%- comment -%}
+  hobcraft のアプリ別ページ（紹介・サポート・プライバシー）共通のレイアウト。
+  正本は ~/claude/hobcraft-release-kit/site/app-layout.html。各リポジトリの _layouts/default.html へは
+  site/sync-layout.sh で配る（直接いじらない）。
+  - 英語のページは URL が /en/ で始まる。アプリ名は /en/ のページの title を使う。
+  - 上のバー：hobcraft／アプリ一覧／About／言語切替（相手のページがあるときだけ）
+  - アプリのタブ：紹介／サポート／プライバシー
+  - 紹介ページ（/ と /en/）の最後に「ほかのアプリ」と App Store ボタン（others.js）
+{%- endcomment -%}
+{%- assign is_en = false -%}
+{%- if page.url contains "/en/" -%}{%- assign is_en = true -%}{%- endif -%}
+{%- if is_en -%}
+  {%- assign p = "/en" -%}
+  {%- assign en_home = site.pages | where: "url", "/en/" | first -%}
+  {%- assign brand = en_home.title | default: site.title -%}
+  {%- assign alt_url = page.url | remove_first: "/en" -%}
+  {%- assign hc_home = "https://hobcraft.github.io/en/" -%}{%- assign hc_about = "https://hobcraft.github.io/en/about/" -%}
+  {%- assign t_apps = "Apps" -%}{%- assign t_alt = "日本語" -%}{%- assign t_intro = "Overview" -%}{%- assign t_support = "Support" -%}{%- assign t_privacy = "Privacy" -%}
+{%- else -%}
+  {%- assign p = "" -%}
+  {%- assign brand = site.title -%}
+  {%- assign alt_url = "/en" | append: page.url -%}
+  {%- assign hc_home = "https://hobcraft.github.io/" -%}{%- assign hc_about = "https://hobcraft.github.io/about/" -%}
+  {%- assign t_apps = "アプリ一覧" -%}{%- assign t_alt = "English" -%}{%- assign t_intro = "紹介" -%}{%- assign t_support = "サポート" -%}{%- assign t_privacy = "プライバシー" -%}
+{%- endif -%}
+{%- assign alt = site.pages | where: "url", alt_url | first -%}
+{%- assign home_url = p | append: "/" -%}
+{%- assign privacy_url = p | append: "/privacy/" -%}
+{%- assign support_url = p | append: "/support/" -%}
+<html lang="{% if is_en %}en{% else %}ja{% endif %}">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {%- if page.title == brand %}
+    <title>{{ brand }}</title>
+    {%- else %}
+    <title>{{ page.title }} | {{ brand }}</title>
+    {%- endif %}
+{% seo title=false %}
+    <link rel="icon" href="https://hobcraft.github.io/favicon.svg" type="image/svg+xml">
+    <meta name="theme-color" content="#18306b">
+    <link rel="stylesheet" href="{{ "/assets/css/style.css?v=" | append: site.github.build_revision | relative_url }}">
+    <link rel="stylesheet" href="https://hobcraft.github.io/pages.css?v=20261208">
+  </head>
+  <body>
+    <header class="hc-bar">
+      <a class="hc-logo" href="{{ hc_home }}">hobcraft</a>
+      <nav>
+        <a href="{{ hc_home }}">{{ t_apps }}</a>
+        <a href="{{ hc_about }}">About</a>
+        {%- if alt %}<a class="hc-lang" href="{{ alt.url | relative_url }}">{{ t_alt }}</a>{% endif %}
+      </nav>
+    </header>
+    <nav class="hc-tabs">
+      <a class="hc-app" href="{{ home_url | relative_url }}">{{ brand }}</a>
+      <span class="hc-tablinks">
+        <a href="{{ home_url | relative_url }}"{% if page.url == home_url %} aria-current="page"{% endif %}>{{ t_intro }}</a>
+        <a href="{{ support_url | relative_url }}"{% if page.url == support_url %} aria-current="page"{% endif %}>{{ t_support }}</a>
+        <a href="{{ privacy_url | relative_url }}"{% if page.url == privacy_url %} aria-current="page"{% endif %}>{{ t_privacy }}</a>
+      </span>
+    </nav>
+    <main class="container-lg px-3 markdown-body">
+      {{ content }}
+      {%- if page.url == home_url %}
+      <div id="other-apps"></div>
+      <script src="https://hobcraft.github.io/apps.js"></script>
+      <script src="https://hobcraft.github.io/others.js"></script>
+      {%- endif %}
+    </main>
+    <footer class="hc-foot">
+      <a href="{{ support_url | relative_url }}">{{ t_support }}</a> ·
+      <a href="{{ privacy_url | relative_url }}">{{ t_privacy }}</a> ·
+      <a href="{{ hc_home }}">© hobcraft</a>
+    </footer>
+  </body>
+</html>
