@@ -4,6 +4,8 @@ title: マチスコア
 permalink: /
 ---
 
+[← hobcraft のアプリ一覧](https://hobcraft.github.io/)
+
 # マチスコア
 
 日本全国 1,896 の市区町村を「お店の多さ」で採点する iOS アプリです。
@@ -42,3 +44,5 @@ permalink: /
 - [プライバシーポリシー](./privacy/)
 - [サポート](./support/)
 - [ソースコード（GitHub）](https://github.com/hobcraft/machiscore)
+
+<div id="other-apps"></div><script src="https://hobcraft.github.io/apps.js"></script><script src="https://hobcraft.github.io/others.js"></script>
